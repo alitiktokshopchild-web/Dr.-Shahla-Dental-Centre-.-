@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmileCraft Dental — Where Smiles Are Perfected</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --white: #FAFCFF;
+    --mint-50: #F0FBF7;
+    --mint-100: #D6F5EA;
+    --mint-300: #7DDCB5;
+    --mint-500: #2EC98C;
+    --royal-800: #0B2563;
+    --royal-700: #1338A0;
+    --royal-500: #2553D4;
+    --royal-400: #3B6EF0;
+    --silver: #E8EDF5;
+    --text-dark: #0D1B3E;
+    --text-mid: #3D4F72;
+    --text-light: #6E82A8;
+    --glass-bg: rgba(255,255,255,0.55);
+    --glass-border: rgba(255,255,255,0.75);
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--silver); }
+  ::-webkit-scrollbar-thumb { background: var(--royal-400); border-radius: 10px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(20px) saturate(1.8);
+    background: rgba(250,252,255,0.72);
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+    transition: all 0.3s var(--easing);
+  }
+  nav.scrolled {
+    padding: 12px 5%;
+    box-shadow: 0 4px 30px rgba(11,37,99,0.08);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-500));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo-text {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--royal-800);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo-text span { color: var(--mint-500); }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0; height: 2px;
+    background: var(--mint-500);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s var(--easing);
+  }
+  .nav-links a:hover { color: var(--royal-700); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--royal-500), var(--royal-700));
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    box-shadow: 0 4px 16px rgba(37,83,212,0.3);
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,83,212,0.4) !important; }
+  .nav-cta::after { display: none !important; }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-hamburger span { width: 24px; height: 2px; background: var(--royal-800); border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #EDF4FF 0%, #F5FBF8 45%, #E8F0FF 100%);
+  }
+  #hero-canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.35; pointer-events: none;
+  }
+  .hero-blob-1 {
+    width: 600px; height: 600px;
+    background: var(--mint-300);
+    top: -150px; right: -100px;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+  .hero-blob-2 {
+    width: 400px; height: 400px;
+    background: var(--royal-400);
+    bottom: -100px; left: 10%;
+    animation: blobFloat 10s ease-in-out infinite reverse;
+  }
+  @keyframes blobFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+  .hero-content {
+    position: relative; z-index: 10;
+    width: 100%; max-width: 1200px;
+    margin: 0 auto; padding: 120px 5% 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    padding: 6px 14px 6px 8px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--royal-700);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    box-shadow: 0 2px 12px rgba(37,83,212,0.08);
+  }
+  .hero-eyebrow-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-400));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 4.5vw, 4rem);
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .hero-headline em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-500));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--text-mid); font-weight: 400;
+    max-width: 440px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--royal-500) 0%, var(--royal-800) 100%);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(37,83,212,0.35), 0 2px 8px rgba(37,83,212,0.2);
+    transition: all 0.3s var(--easing);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-500));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(37,83,212,0.45); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary .arrow {
+    position: relative; z-index: 1;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover .arrow { transform: translateX(3px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--royal-700);
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; cursor: pointer;
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 12px; }
+  .btn-secondary .play-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 4px 16px rgba(37,83,212,0.1);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover .play-btn {
+    background: var(--royal-500); color: #fff;
+    box-shadow: 0 8px 24px rgba(37,83,212,0.3);
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px; padding-top: 32px;
+    border-top: 1px solid rgba(37,83,212,0.1);
+  }
+  .stat { }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem; color: var(--royal-800);
+    letter-spacing: -0.03em;
+  }
+  .stat-label {
+    font-size: 0.8rem; color: var(--text-light); font-weight: 500; margin-top: 2px;
+  }
+
+  /* HERO 3D CARD */
+  .hero-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .hero-3d-container {
+    position: relative; width: 460px; height: 500px;
+    perspective: 1000px;
+  }
+  .hero-card-main {
+    width: 100%; height: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(1.8);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    box-shadow:
+      0 32px 80px rgba(37,83,212,0.15),
+      0 8px 24px rgba(37,83,212,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    transform-style: preserve-3d;
+    transition: transform 0.3s var(--easing);
+    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px;
+  }
+  #tooth-canvas {
+    width: 100%; height: 280px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #EDF4FF 0%, #F0FBF7 100%);
+  }
+  .hero-card-tag {
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--mint-500), var(--mint-300));
+    color: #fff;
+    padding: 8px 20px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em;
+    box-shadow: 0 4px 16px rgba(46,201,140,0.4);
+  }
+  .hero-card-info { margin-top: 14px; text-align: center; }
+  .hero-card-info h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); }
+  .hero-card-info p { font-size: 0.82rem; color: var(--text-light); margin-top: 4px; }
+
+  /* Floating badges */
+  .float-badge {
+    position: absolute;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 32px rgba(37,83,212,0.12);
+    display: flex; align-items: center; gap: 10px;
+    animation: badgeFloat 6s ease-in-out infinite;
+  }
+  .float-badge-1 { top: 40px; left: -40px; animation-delay: 0s; }
+  .float-badge-2 { bottom: 100px; right: -40px; animation-delay: -3s; }
+  .float-badge-3 { bottom: 40px; left: -20px; animation-delay: -1.5s; }
+  @keyframes badgeFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .badge-icon { font-size: 22px; }
+  .badge-text { }
+  .badge-text strong { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-dark); }
+  .badge-text span { font-size: 0.72rem; color: var(--text-light); }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+  .section-pad { padding: 100px 0; }
+
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--mint-500);
+    margin-bottom: 14px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 20px; height: 2px; background: var(--mint-500); border-radius: 2px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15;
+    color: var(--text-dark);
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 1rem; line-height: 1.7;
+    color: var(--text-mid); margin-top: 14px;
+    max-width: 540px;
+  }
+  .section-head { margin-bottom: 60px; }
+  .section-head-center { text-align: center; }
+  .section-head-center .section-eyebrow { justify-content: center; }
+  .section-head-center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* ─── WHY CHOOSE US ─── */
+  #why {
+    background: linear-gradient(180deg, var(--white) 0%, var(--mint-50) 50%, var(--white) 100%);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .why-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 36px 28px;
+    box-shadow: 0 8px 32px rgba(37,83,212,0.06);
+    transition: all 0.4s var(--easing);
+    position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(46,201,140,0.05), rgba(37,83,212,0.05));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .why-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 64px rgba(37,83,212,0.14);
+    border-color: rgba(46,201,140,0.4);
+  }
+  .why-card:hover::before { opacity: 1; }
+  .why-icon-wrap {
+    width: 64px; height: 64px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--mint-100), #fff);
+    border: 1px solid rgba(46,201,140,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(46,201,140,0.15);
+    transition: all 0.4s var(--easing);
+    position: relative;
+  }
+  .why-card:hover .why-icon-wrap {
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-400));
+    transform: rotateY(360deg);
+    box-shadow: 0 8px 28px rgba(46,201,140,0.4);
+  }
+  .why-card-title {
+    font-size: 1.05rem; font-weight: 700; color: var(--text-dark);
+    margin-bottom: 10px; letter-spacing: -0.02em;
+  }
+  .why-card-text { font-size: 0.88rem; line-height: 1.65; color: var(--text-mid); }
+  .why-card-accent {
+    margin-top: 20px;
+    font-size: 0.78rem; font-weight: 700; color: var(--mint-500);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .why-card-accent::after { content: '→'; transition: transform 0.2s; }
+  .why-card:hover .why-card-accent::after { transform: translateX(4px); }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: var(--white);
+  }
+  .services-layout {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start;
+  }
+  .services-sticky { position: sticky; top: 120px; }
+  .services-list { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .service-tab {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px; border-radius: 16px;
+    cursor: pointer; transition: all 0.3s var(--easing);
+    border: 1px solid transparent;
+    position: relative;
+  }
+  .service-tab.active, .service-tab:hover {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-color: rgba(46,201,140,0.3);
+    box-shadow: 0 4px 20px rgba(37,83,212,0.08);
+  }
+  .service-tab-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: var(--silver);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .service-tab.active .service-tab-icon, .service-tab:hover .service-tab-icon {
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-400));
+  }
+  .service-tab-text strong {
+    display: block; font-size: 0.95rem; font-weight: 700; color: var(--text-dark);
+  }
+  .service-tab-text span { font-size: 0.8rem; color: var(--text-light); }
+  .service-tab-arrow {
+    margin-left: auto; font-size: 18px; color: var(--text-light);
+    opacity: 0; transition: all 0.3s;
+  }
+  .service-tab.active .service-tab-arrow, .service-tab:hover .service-tab-arrow {
+    opacity: 1; color: var(--royal-500);
+  }
+
+  .services-panel { }
+  .service-card {
+    background: linear-gradient(160deg, var(--glass-bg), rgba(255,255,255,0.4));
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    padding: 44px 40px;
+    box-shadow: 0 16px 60px rgba(37,83,212,0.1);
+    display: none;
+    animation: fadeIn 0.5s var(--easing);
+  }
+  .service-card.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .service-card-header { display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
+  .service-card-icon {
+    width: 72px; height: 72px; border-radius: 24px;
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-400));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(37,83,212,0.25);
+  }
+  .service-card-header-text h2 {
+    font-family: var(--font-display); font-size: 1.6rem; color: var(--text-dark);
+    letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .service-card-header-text p { font-size: 0.85rem; color: var(--mint-500); font-weight: 600; margin-top: 4px; }
+  .service-card-desc {
+    font-size: 0.95rem; line-height: 1.75; color: var(--text-mid); margin-bottom: 28px;
+  }
+  .service-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .service-feature {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.88rem; color: var(--text-mid);
+  }
+  .service-feature-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-400));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; flex-shrink: 0; margin-top: 1px;
+  }
+  .service-card-visual {
+    height: 200px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--mint-50), #E8F0FF);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px;
+    border: 1px solid rgba(46,201,140,0.2);
+    position: relative; overflow: hidden;
+  }
+  .service-card-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(46,201,140,0.12), transparent 60%),
+                radial-gradient(circle at 70% 70%, rgba(37,83,212,0.08), transparent 60%);
+  }
+
+  /* ─── BEFORE AFTER ─── */
+  #transform {
+    background: linear-gradient(160deg, var(--royal-800) 0%, #0D1B4A 100%);
+    overflow: hidden;
+  }
+  #transform .section-eyebrow { color: var(--mint-300); }
+  #transform .section-eyebrow::before { background: var(--mint-300); }
+  #transform .section-title { color: #fff; }
+  #transform .section-sub { color: rgba(255,255,255,0.6); }
+  .transform-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .slider-wrap {
+    position: relative; border-radius: 28px; overflow: hidden;
+    height: 400px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+    cursor: ew-resize;
+    user-select: none;
+  }
+  .slider-before, .slider-after {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; font-weight: 800; letter-spacing: -0.03em;
+  }
+  .slider-before {
+    background: linear-gradient(135deg, #C8D3E8, #A0B0CC);
+    z-index: 1;
+    color: rgba(255,255,255,0.4);
+  }
+  .slider-before-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+  }
+  .slider-after {
+    background: linear-gradient(135deg, #D6F5EA, #EDF4FF);
+    z-index: 2;
+    clip-path: inset(0 50% 0 0);
+    transition: clip-path 0.1s;
+    color: rgba(37,83,212,0.3);
+  }
+  .slider-after-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+  }
+  .slider-handle {
+    position: absolute; top: 0; bottom: 0; left: 50%; z-index: 10;
+    width: 3px; background: #fff;
+    transform: translateX(-50%);
+    transition: left 0.05s;
+  }
+  .slider-handle-btn {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--royal-800);
+    cursor: ew-resize;
+  }
+  .slider-label {
+    position: absolute; top: 20px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 12px; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 700; color: #fff; letter-spacing: 0.08em;
+  }
+  .slider-label-before { left: 16px; }
+  .slider-label-after { right: 16px; }
+  .smile-before { font-size: 80px; filter: grayscale(1); opacity: 0.5; }
+  .smile-after { font-size: 80px; }
+  .smile-label {
+    font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .transform-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .transform-stat {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 28px 24px;
+    transition: all 0.3s;
+  }
+  .transform-stat:hover {
+    background: rgba(255,255,255,0.11);
+    border-color: rgba(46,201,140,0.3);
+    transform: translateY(-4px);
+  }
+  .transform-stat-num {
+    font-family: var(--font-display); font-size: 2.2rem; color: #fff;
+    letter-spacing: -0.04em;
+  }
+  .transform-stat-num span { color: var(--mint-300); }
+  .transform-stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  .transform-text p { font-size: 1rem; line-height: 1.75; color: rgba(255,255,255,0.65); margin: 28px 0; }
+  .btn-light {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 14px 28px; border-radius: 50px;
+    font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-light:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    background: linear-gradient(180deg, #F0FBF7 0%, var(--white) 100%);
+    overflow: hidden;
+  }
+  .testimonials-track-wrap {
+    overflow: hidden; margin: 0 -5%;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .testimonials-track {
+    display: flex; gap: 24px;
+    width: max-content;
+    animation: testimonialScroll 40s linear infinite;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes testimonialScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .testi-card {
+    width: 340px; flex-shrink: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px; padding: 28px;
+    box-shadow: 0 8px 32px rgba(37,83,212,0.07);
+    transition: all 0.3s var(--easing);
+  }
+  .testi-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(37,83,212,0.14);
+    border-color: rgba(46,201,140,0.3);
+  }
+  .testi-stars { color: #F5A623; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-text { font-size: 0.92rem; line-height: 1.7; color: var(--text-mid); margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .testi-author-text strong { display: block; font-size: 0.88rem; color: var(--text-dark); }
+  .testi-author-text span { font-size: 0.78rem; color: var(--text-light); }
+  .testi-treatment {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid rgba(37,83,212,0.08);
+    font-size: 0.75rem; color: var(--mint-500); font-weight: 600;
+  }
+
+  /* ─── BOOKING ─── */
+  #booking {
+    background: linear-gradient(160deg, var(--royal-800) 0%, #0D1B4A 100%);
+    position: relative; overflow: hidden;
+  }
+  #booking::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,201,140,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  #booking::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; left: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,110,240,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .booking-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .booking-text .section-title { color: #fff; }
+  .booking-text .section-eyebrow { color: var(--mint-300); }
+  .booking-text .section-eyebrow::before { background: var(--mint-300); }
+  .booking-perks { display: flex; flex-direction: column; gap: 16px; margin-top: 36px; }
+  .booking-perk {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 0.9rem; color: rgba(255,255,255,0.75);
+  }
+  .perk-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(46,201,140,0.15);
+    border: 1px solid rgba(46,201,140,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .booking-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 28px; padding: 40px 36px;
+    backdrop-filter: blur(12px);
+  }
+  .booking-form h3 {
+    font-family: var(--font-display); font-size: 1.4rem; color: #fff;
+    margin-bottom: 28px; letter-spacing: -0.02em;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 0.78rem; font-weight: 600;
+    color: rgba(255,255,255,0.55); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .form-group input, .form-group select {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    color: #fff; font-family: var(--font-body); font-size: 0.9rem;
+    outline: none; transition: all 0.3s;
+    appearance: none;
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.35); }
+  .form-group input:focus, .form-group select:focus {
+    border-color: rgba(46,201,140,0.5);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 3px rgba(46,201,140,0.1);
+  }
+  .form-group select option { background: var(--royal-800); color: #fff; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-book {
+    width: 100%; margin-top: 8px;
+    padding: 16px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-400));
+    color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 1rem;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(46,201,140,0.35);
+    transition: all 0.3s var(--easing);
+    letter-spacing: -0.01em;
+  }
+  .btn-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(46,201,140,0.5);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060E22;
+    padding: 60px 5% 30px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.4); line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-col h4 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { text-decoration: none; font-size: 0.88rem; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--mint-300); }
+  .footer-bottom {
+    padding-top: 28px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem; color: rgba(255,255,255,0.3);
+  }
+  .footer-bottom a { color: var(--mint-300); text-decoration: none; }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer; transition: all 0.3s;
+    color: rgba(255,255,255,0.5); text-decoration: none;
+  }
+  .social-link:hover {
+    background: rgba(46,201,140,0.15);
+    border-color: rgba(46,201,140,0.3);
+    color: var(--mint-300);
+    transform: translateY(-2px);
+  }
+
+  /* ─── FLOATING CTA ─── */
+  .floating-cta {
+    position: fixed; bottom: 32px; right: 32px; z-index: 99;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .floating-cta-btn {
+    background: linear-gradient(135deg, var(--mint-500), var(--royal-400));
+    color: #fff; border: none; cursor: pointer;
+    width: 56px; height: 56px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 8px 28px rgba(37,83,212,0.35);
+    transition: all 0.3s;
+  }
+  .floating-cta-btn:hover { transform: scale(1.08) rotate(-5deg); }
+  .floating-cta-label {
+    background: var(--royal-800); color: #fff;
+    padding: 5px 12px; border-radius: 8px;
+    font-size: 0.75rem; font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s var(--easing), transform 0.7s var(--easing);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-layout { grid-template-columns: 1fr; }
+    .services-sticky { position: static; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-3d-container { width: 320px; height: 360px; margin: 0 auto; }
+    .float-badge-1 { left: -10px; }
+    .float-badge-2 { right: -10px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .transform-layout { grid-template-columns: 1fr; }
+    .booking-layout { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-3d-container { display: none; }
+  }
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .transform-stats { grid-template-columns: 1fr 1fr; }
+    .floating-cta { bottom: 20px; right: 20px; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🦷</div>
+    <div class="nav-logo-text">Smile<span>Craft</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#transform">Results</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow reveal">
+        <div class="hero-eyebrow-dot">✦</div>
+        Premium Dental Excellence · Est. 2010
+      </div>
+      <h1 class="hero-headline reveal reveal-delay-1">
+        Where Every<br><em>Smile</em> Becomes<br>Your Masterpiece
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        Advanced dental artistry meets compassionate care. SmileCraft combines cutting-edge technology with personalised treatment — so you leave not just satisfied, but transformed.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#booking" class="btn-primary">
+          <span>Book Instant Appointment</span>
+          <div class="arrow">→</div>
+        </a>
+        <a href="#transform" class="btn-secondary">
+          <div class="play-btn">▶</div>
+          See Real Results
+        </a>
+      </div>
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="stat">
+          <div class="stat-num">12K+</div>
+          <div class="stat-label">Smiles Crafted</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Patient Satisfaction</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="hero-3d-container" id="heroCard">
+        <div class="hero-card-main">
+          <canvas id="tooth-canvas"></canvas>
+          <div class="hero-card-tag">✦ Precision Crafted Smiles</div>
+          <div class="hero-card-info">
+            <h3>Advanced Smile Design</h3>
+            <p>AI-powered treatment planning</p>
+          </div>
+        </div>
+
+        <div class="float-badge float-badge-1">
+          <div class="badge-icon">🔬</div>
+          <div class="badge-text">
+            <strong>3D Imaging</strong>
+            <span>Real-time diagnostics</span>
+          </div>
+        </div>
+        <div class="float-badge float-badge-2">
+          <div class="badge-icon">⭐</div>
+          <div class="badge-text">
+            <strong>4.9 / 5.0</strong>
+            <span>2,400+ reviews</span>
+          </div>
+        </div>
+        <div class="float-badge float-badge-3">
+          <div class="badge-icon">💡</div>
+          <div class="badge-text">
+            <strong>Pain-Free</strong>
+            <span>Laser technology</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="section-pad">
+  <div class="container">
+    <div class="section-head section-head-center reveal">
+      <div class="section-eyebrow">Why SmileCraft</div>
+      <h2 class="section-title">Dentistry Reimagined<br>for the Modern Patient</h2>
+      <p class="section-sub">We invest in the world's finest technology so your experience is comfortable, precise, and genuinely impressive from the first visit.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon-wrap">🦾</div>
+        <div class="why-card-title">Robotic-Precision Lasers</div>
+        <div class="why-card-text">Our Er:YAG laser system eliminates scalpels and stitches for most soft-tissue procedures. Zero bleeding, zero discomfort, faster healing.</div>
+        <div class="why-card-accent">Learn more</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon-wrap">📡</div>
+        <div class="why-card-title">Cone Beam 3D Scanning</div>
+        <div class="why-card-text">Our CBCT scanner delivers sub-millimetre 3D imagery in under 8 seconds — letting us plan implants and orthodontics with surgical exactness.</div>
+        <div class="why-card-accent">Learn more</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon-wrap">🤖</div>
+        <div class="why-card-title">AI Smile Simulation</div>
+        <div class="why-card-text">See your result before treatment begins. Our AI rendering engine shows your new smile in photo-realistic 3D within minutes of your consultation.</div>
+        <div class="why-card-accent">Learn more</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon-wrap">💎</div>
+        <div class="why-card-title">Same-Day Restorations</div>
+        <div class="why-card-text">Our in-house CEREC milling unit fabricates precision ceramic crowns, veneers and inlays while you relax — no temporary restorations, no second visit.</div>
+        <div class="why-card-accent">Learn more</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon-wrap">🛡️</div>
+        <div class="why-card-title">SmileCraft Guarantee</div>
+        <div class="why-card-text">Every implant and cosmetic procedure comes with our written 10-year guarantee. We stand behind every smile we create, unconditionally.</div>
+        <div class="why-card-accent">Learn more</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon-wrap">🌿</div>
+        <div class="why-card-title">Spa-Like Environment</div>
+        <div class="why-card-text">Noise-cancelling headphones, aromatherapy, and IV sedation options transform the dental visit into something you might actually look forward to.</div>
+        <div class="why-card-accent">Learn more</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div class="services-layout">
+      <div class="services-sticky">
+        <div class="reveal">
+          <div class="section-eyebrow">Our Specialties</div>
+          <h2 class="section-title">Treatments Tailored to You</h2>
+          <p class="section-sub">From a single tooth to a complete smile transformation, every treatment is custom-designed for your face, your bite, and your life.</p>
+        </div>
+        <div class="services-list">
+          <div class="service-tab active reveal reveal-delay-1" onclick="switchService('implants', this)">
+            <div class="service-tab-icon">🦷</div>
+            <div class="service-tab-text">
+              <strong>Dental Implants</strong>
+              <span>Permanent tooth replacement</span>
+            </div>
+            <div class="service-tab-arrow">→</div>
+          </div>
+          <div class="service-tab reveal reveal-delay-2" onclick="switchService('ortho', this)">
+            <div class="service-tab-icon">😁</div>
+            <div class="service-tab-text">
+              <strong>Orthodontics</strong>
+              <span>Aligners & invisible braces</span>
+            </div>
+            <div class="service-tab-arrow">→</div>
+          </div>
+          <div class="service-tab reveal reveal-delay-3" onclick="switchService('cosmetic', this)">
+            <div class="service-tab-icon">✨</div>
+            <div class="service-tab-text">
+              <strong>Cosmetic Dentistry</strong>
+              <span>Veneers, whitening & design</span>
+            </div>
+            <div class="service-tab-arrow">→</div>
+          </div>
+          <div class="service-tab reveal reveal-delay-4" onclick="switchService('emergency', this)">
+            <div class="service-tab-icon">🚨</div>
+            <div class="service-tab-text">
+              <strong>Emergency Care</strong>
+              <span>Same-day urgent appointments</span>
+            </div>
+            <div class="service-tab-arrow">→</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-panel reveal">
+        <!-- Implants -->
+        <div class="service-card active" id="srv-implants">
+          <div class="service-card-header">
+            <div class="service-card-icon">🦷</div>
+            <div class="service-card-header-text">
+              <h2>Dental Implants</h2>
+              <p>From £1,995 · Payment plans available</p>
+            </div>
+          </div>
+          <p class="service-card-desc">A dental implant is the gold standard replacement for a missing tooth — a titanium root that bonds with your jawbone and supports a porcelain crown indistinguishable from the real thing. SmileCraft implants are placed with robotic-guided surgery for accuracy to within 0.1mm.</p>
+          <div class="service-features">
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Robotic-guided placement with 0.1mm accuracy</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Nobel Biocare titanium implants — Swiss precision</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Single-visit "Teeth in a Day" option available</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Full-arch restoration for complex cases</div>
+          </div>
+          <div class="service-card-visual">🦷</div>
+        </div>
+        <!-- Orthodontics -->
+        <div class="service-card" id="srv-ortho">
+          <div class="service-card-header">
+            <div class="service-card-icon">😁</div>
+            <div class="service-card-header-text">
+              <h2>Orthodontics</h2>
+              <p>From £2,200 · Flexible payment plans</p>
+            </div>
+          </div>
+          <p class="service-card-desc">Straight teeth in half the time with SmileCraft Clear Aligners — our proprietary aligner system uses predictive AI to map your exact tooth movements and deliver results in as few as 14 weeks for mild cases.</p>
+          <div class="service-features">
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Virtually invisible clear aligners</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> AI-mapped treatment in 3D before you commit</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Remote progress monitoring via mobile app</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Incognito lingual braces for total invisibility</div>
+          </div>
+          <div class="service-card-visual">😊</div>
+        </div>
+        <!-- Cosmetic -->
+        <div class="service-card" id="srv-cosmetic">
+          <div class="service-card-header">
+            <div class="service-card-icon">✨</div>
+            <div class="service-card-header-text">
+              <h2>Cosmetic Dentistry</h2>
+              <p>From £350 per tooth · Consultation free</p>
+            </div>
+          </div>
+          <p class="service-card-desc">Porcelain veneers, composite bonding, and professional whitening — designed around your facial proportions, skin tone, and personal aesthetic. Each treatment is crafted by a specialist cosmetic dentist with over a decade of artistic experience.</p>
+          <div class="service-features">
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Ultra-thin porcelain veneers — no grinding required</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Hollywood Smile design with digital preview</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Zoom! whitening — 8 shades lighter in 60 minutes</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Composite bonding for chips and gaps</div>
+          </div>
+          <div class="service-card-visual">💎</div>
+        </div>
+        <!-- Emergency -->
+        <div class="service-card" id="srv-emergency">
+          <div class="service-card-header">
+            <div class="service-card-icon">🚨</div>
+            <div class="service-card-header-text">
+              <h2>Emergency Care</h2>
+              <p>Same-day · 7 days a week</p>
+            </div>
+          </div>
+          <p class="service-card-desc">Dental pain doesn't keep office hours, and neither do we. Our emergency line is answered by a qualified dentist 7 days a week. We keep same-day slots reserved daily so you're never left waiting with pain.</p>
+          <div class="service-features">
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Same-day slots guaranteed for acute pain</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> IV sedation available for anxious patients</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> 24/7 out-of-hours advice line</div>
+            <div class="service-feature"><div class="service-feature-dot">✓</div> Lost crown, broken tooth, abscess — all treated</div>
+          </div>
+          <div class="service-card-visual">🏥</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section id="transform" class="section-pad">
+  <div class="container">
+    <div class="transform-layout">
+      <div>
+        <div class="section-head reveal">
+          <div class="section-eyebrow">Real Transformations</div>
+          <h2 class="section-title" style="color:#fff;">The SmileCraft Difference</h2>
+          <p class="section-sub" style="color:rgba(255,255,255,0.6);">These aren't filters or photoshop — they're real patients, real results, and real confidence restored. Drag the slider to see the transformation.</p>
+        </div>
+        <div class="transform-text reveal reveal-delay-1">
+          <p>From misaligned teeth to cracked enamel to staining built over decades — SmileCraft has treated it all. Our portfolio of over 4,000 cosmetic cases speaks for itself.</p>
+          <a href="#booking" class="btn-light">Start Your Transformation →</a>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="slider-wrap" id="baSlider">
+          <div class="slider-before">
+            <div class="slider-before-inner">
+              <div class="smile-before">😬</div>
+              <div class="smile-label" style="color:rgba(60,80,120,0.7);">Before Treatment</div>
+            </div>
+          </div>
+          <div class="slider-after" id="sliderAfter">
+            <div class="slider-after-inner">
+              <div class="smile-after">😁</div>
+              <div class="smile-label" style="color:var(--royal-500);">After SmileCraft</div>
+            </div>
+          </div>
+          <div class="slider-handle" id="sliderHandle">
+            <div class="slider-handle-btn">⇄</div>
+          </div>
+          <div class="slider-label slider-label-before">BEFORE</div>
+          <div class="slider-label slider-label-after">AFTER</div>
+        </div>
+        <div class="transform-stats" style="margin-top:24px;">
+          <div class="transform-stat reveal reveal-delay-1">
+            <div class="transform-stat-num">12<span>K+</span></div>
+            <div class="transform-stat-label">Smiles Transformed</div>
+          </div>
+          <div class="transform-stat reveal reveal-delay-2">
+            <div class="transform-stat-num">98<span>%</span></div>
+            <div class="transform-stat-label">Satisfaction Rate</div>
+          </div>
+          <div class="transform-stat reveal reveal-delay-3">
+            <div class="transform-stat-num">10<span>yr</span></div>
+            <div class="transform-stat-label">Implant Guarantee</div>
+          </div>
+          <div class="transform-stat reveal reveal-delay-4">
+            <div class="transform-stat-num">4.9<span>★</span></div>
+            <div class="transform-stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="section-head section-head-center reveal">
+      <div class="section-eyebrow">Patient Stories</div>
+      <h2 class="section-title">Don't Take Our Word For It</h2>
+      <p class="section-sub">Over 2,400 verified reviews from patients who came in anxious and left smiling.</p>
+    </div>
+  </div>
+  <div class="testimonials-track-wrap reveal reveal-delay-1">
+    <div class="testimonials-track" id="testiTrack">
+      <!-- Cards duplicated for infinite scroll -->
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="section-pad">
+  <div class="container">
+    <div class="booking-layout">
+      <div class="booking-text reveal">
+        <div class="section-eyebrow" style="color:var(--mint-300);">Get Started</div>
+        <h2 class="section-title" style="color:#fff;">Your Perfect Smile<br>Is One Click Away</h2>
+        <div class="booking-perks">
+          <div class="booking-perk">
+            <div class="perk-icon">🆓</div>
+            Free consultation & full treatment plan — no obligation
+          </div>
+          <div class="booking-perk">
+            <div class="perk-icon">⚡</div>
+            Confirmed appointment in under 60 seconds
+          </div>
+          <div class="booking-perk">
+            <div class="perk-icon">💳</div>
+            0% finance available on treatments over £500
+          </div>
+          <div class="booking-perk">
+            <div class="perk-icon">🏆</div>
+            Award-winning dentists, CQC registered clinic
+          </div>
+        </div>
+      </div>
+      <div class="booking-form reveal reveal-delay-2">
+        <h3>Book Your Free Consultation</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Sarah">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Mitchell">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+44 7700 900000">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="sarah@example.com">
+        </div>
+        <div class="form-group">
+          <label>Treatment Interest</label>
+          <select>
+            <option value="">Select a treatment…</option>
+            <option>Dental Implants</option>
+            <option>Orthodontics / Aligners</option>
+            <option>Cosmetic Dentistry</option>
+            <option>Teeth Whitening</option>
+            <option>Emergency Care</option>
+            <option>General Check-up</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select>
+              <option>Morning (9–12)</option>
+              <option>Afternoon (12–5)</option>
+              <option>Evening (5–7)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-book" onclick="handleBooking()">✦ Confirm My Free Appointment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">🦷</div>
+        <div class="nav-logo-text" style="color:#fff;">Smile<span>Craft</span></div>
+      </a>
+      <p>Premium dental care designed around you. SmileCraft — where clinical excellence meets genuine compassion.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a class="social-link" href="#">𝕏</a>
+        <a class="social-link" href="#">in</a>
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Treatments</h4>
+      <ul>
+        <li><a href="#">Dental Implants</a></li>
+        <li><a href="#">Clear Aligners</a></li>
+        <li><a href="#">Porcelain Veneers</a></li>
+        <li><a href="#">Teeth Whitening</a></li>
+        <li><a href="#">Emergency Care</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Clinic</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Dentists</a></li>
+        <li><a href="#">Technology</a></li>
+        <li><a href="#">Finance Options</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 14 Harley Street, London</a></li>
+        <li><a href="#">📞 020 7000 1234</a></li>
+        <li><a href="#">✉ hello@smilecraft.co.uk</a></li>
+        <li><a href="#">Mon–Fri: 8am–7pm</a></li>
+        <li><a href="#">Sat–Sun: 9am–5pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SmileCraft Dental. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="#">CQC Registered</a></span>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta">
+  <div class="floating-cta-label">Book Free Consult</div>
+  <button class="floating-cta-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">📅</button>
+</div>
+
+<script>
+// ─── NAV SCROLL ───
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '70px';
+  links.style.left = '0';
+  links.style.right = '0';
+  links.style.background = 'rgba(250,252,255,0.98)';
+  links.style.backdropFilter = 'blur(20px)';
+  links.style.padding = '20px 5%';
+  links.style.borderBottom = '1px solid rgba(37,83,212,0.1)';
+  links.style.boxShadow = '0 8px 32px rgba(37,83,212,0.1)';
+  links.style.zIndex = '99';
+}
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// ─── HERO CARD 3D TILT ───
+const heroCard = document.getElementById('heroCard');
+if (heroCard) {
+  document.addEventListener('mousemove', e => {
+    const rect = heroCard.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / rect.width;
+    const dy = (e.clientY - cy) / rect.height;
+    const card = heroCard.querySelector('.hero-card-main');
+    if (card) {
+      card.style.transform = `rotateY(${dx * 14}deg) rotateX(${-dy * 10}deg)`;
+    }
+  });
+  document.addEventListener('mouseleave', () => {
+    const card = heroCard.querySelector('.hero-card-main');
+    if (card) card.style.transform = 'rotateY(0) rotateX(0)';
+  });
+}
+
+// ─── THREE.JS TOOTH ANIMATION ───
+(function initToothCanvas() {
+  const canvas = document.getElementById('tooth-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  const W = canvas.clientWidth || 380, H = canvas.clientHeight || 260;
+  renderer.setSize(W, H);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
+  camera.position.set(0, 0, 4.5);
+
+  // Ambient
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const dirLight = new THREE.DirectionalLight(0x4488ff, 1.2);
+  dirLight.position.set(3, 5, 5);
+  scene.add(dirLight);
+  const fillLight = new THREE.DirectionalLight(0x2ec98c, 0.5);
+  fillLight.position.set(-3, -2, 3);
+  scene.add(fillLight);
+
+  // Build stylised tooth group
+  const toothGroup = new THREE.Group();
+
+  // Crown (upper rounded box)
+  const crownGeo = new THREE.CylinderGeometry(0.7, 0.65, 1.1, 32, 1, false);
+  const mat = new THREE.MeshPhongMaterial({
+    color: 0xf5f0ff,
+    specular: 0xffffff,
+    shininess: 120,
+    transparent: true, opacity: 0.97
+  });
+  const crown = new THREE.Mesh(crownGeo, mat);
+  crown.position.y = 0.35;
+  toothGroup.add(crown);
+
+  // Root 1
+  const root1Geo = new THREE.CylinderGeometry(0.22, 0.06, 1.0, 16);
+  const rootMat = new THREE.MeshPhongMaterial({ color: 0xe8deff, shininess: 60 });
+  const root1 = new THREE.Mesh(root1Geo, rootMat);
+  root1.position.set(-0.3, -0.8, 0);
+  root1.rotation.z = 0.15;
+  toothGroup.add(root1);
+
+  // Root 2
+  const root2Geo = new THREE.CylinderGeometry(0.22, 0.06, 1.0, 16);
+  const root2 = new THREE.Mesh(root2Geo, rootMat);
+  root2.position.set(0.3, -0.8, 0);
+  root2.rotation.z = -0.15;
+  toothGroup.add(root2);
+
+  // Cusps (top bumps)
+  const cuspPositions = [
+    [-0.22, 0.95, 0.2], [0.22, 0.95, 0.2], [-0.22, 0.95, -0.2], [0.22, 0.95, -0.2]
+  ];
+  cuspPositions.forEach(pos => {
+    const cuspGeo = new THREE.SphereGeometry(0.18, 12, 12);
+    const cusp = new THREE.Mesh(cuspGeo, mat);
+    cusp.position.set(...pos);
+    toothGroup.add(cusp);
+  });
+
+  // Sparkle ring (orbiting particles)
+  const sparkleGroup = new THREE.Group();
+  const sparkleMat = new THREE.MeshBasicMaterial({ color: 0x2ec98c });
+  for (let i = 0; i < 12; i++) {
+    const angle = (i / 12) * Math.PI * 2;
+    const dotGeo = new THREE.SphereGeometry(0.04, 8, 8);
+    const dot = new THREE.Mesh(dotGeo, sparkleMat);
+    dot.position.set(Math.cos(angle) * 1.4, 0.2, Math.sin(angle) * 1.4);
+    sparkleGroup.add(dot);
+  }
+  scene.add(sparkleGroup);
+
+  toothGroup.position.y = 0.1;
+  scene.add(toothGroup);
+
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.01;
+    toothGroup.rotation.y = t * 0.6;
+    toothGroup.position.y = 0.1 + Math.sin(t * 1.2) * 0.08;
+    sparkleGroup.rotation.y = -t * 0.4;
+    sparkleGroup.rotation.x = Math.sin(t * 0.5) * 0.2;
+
+    // Pulse sparkle opacity
+    sparkleGroup.children.forEach((dot, i) => {
+      dot.material.opacity = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i * 0.5));
+      dot.material.transparent = true;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ─── PARTICLE CANVAS (HERO BG) ───
+(function initParticles() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * 1600, y: Math.random() * 900,
+      r: Math.random() * 2.5 + 0.5,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.5 + 0.1,
+      color: Math.random() > 0.5 ? '#2ec98c' : '#3b6ef0'
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ─── SERVICES TOGGLE ───
+function switchService(id, tab) {
+  document.querySelectorAll('.service-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.service-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('srv-' + id).classList.add('active');
+  tab.classList.add('active');
+}
+
+// ─── BEFORE/AFTER SLIDER ───
+(function initSlider() {
+  const wrap = document.getElementById('baSlider');
+  const after = document.getElementById('sliderAfter');
+  const handle = document.getElementById('sliderHandle');
+  if (!wrap) return;
+
+  let isDragging = false;
+
+  function setPos(x) {
+    const rect = wrap.getBoundingClientRect();
+    let pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+    const pctPx = (pct * 100).toFixed(1);
+    after.style.clipPath = `inset(0 ${100 - pct * 100}% 0 0)`;
+    handle.style.left = pctPx + '%';
+  }
+
+  wrap.addEventListener('mousedown', e => { isDragging = true; setPos(e.clientX); });
+  window.addEventListener('mousemove', e => { if (isDragging) setPos(e.clientX); });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+  wrap.addEventListener('touchstart', e => { isDragging = true; setPos(e.touches[0].clientX); });
+  window.addEventListener('touchmove', e => { if (isDragging) setPos(e.touches[0].clientX); });
+  window.addEventListener('touchend', () => { isDragging = false; });
+
+  // Animated intro
+  let pos = 0.5, dir = -1, animating = true;
+  function introAnim() {
+    if (!animating) return;
+    pos += dir * 0.003;
+    if (pos < 0.25) dir = 1;
+    if (pos > 0.75) dir = -1;
+    setPos(wrap.getBoundingClientRect().left + pos * wrap.getBoundingClientRect().width);
+    requestAnimationFrame(introAnim);
+  }
+  setTimeout(introAnim, 1000);
+  wrap.addEventListener('mousedown', () => { animating = false; });
+  wrap.addEventListener('touchstart', () => { animating = false; });
+})();
+
+// ─── TESTIMONIALS ───
+const testimonials = [
+  { name: "Amira K.", role: "Marketing Director", avatar: "👩‍💼", rating: 5, text: "I spent years hiding my smile in photos. SmileCraft gave me veneers in a single day and I cried when I saw the result. I actually cried.", treatment: "Porcelain Veneers", color: "#FFF3E0" },
+  { name: "James T.", role: "Software Engineer", avatar: "👨‍💻", rating: 5, text: "My implant was placed in 45 minutes and I was back at my desk the same afternoon. Zero pain. The 3D scanner planning made it feel completely predictable.", treatment: "Dental Implant", color: "#E8F5E9" },
+  { name: "Sofia M.", role: "Teacher", avatar: "👩‍🏫", rating: 5, text: "I was genuinely terrified of the dentist. The sedation option and the incredibly calm team made this the first treatment I didn't dread. Invisible aligners looking perfect.", treatment: "SmileCraft Aligners", color: "#EDE7F6" },
+  { name: "Ravi P.", role: "Consultant", avatar: "👨‍💼", rating: 5, text: "The AI smile simulation showed me exactly what I'd look like before I spent a penny. That trust made all the difference. Results matched the preview perfectly.", treatment: "Full Smile Design", color: "#E3F2FD" },
+  { name: "Leila N.", role: "Architect", avatar: "👩‍🎨", rating: 5, text: "I've been to dental clinics in London, Paris and Dubai. SmileCraft is the most impressive — the technology, the team, the results. Nothing else comes close.", treatment: "Cosmetic Bonding", color: "#FFF3E0" },
+  { name: "Ben C.", role: "Restaurateur", avatar: "👨‍🍳", rating: 5, text: "Emergency cracked molar on a Friday evening. I called, was seen within 2 hours, and had a same-day crown. Unbelievable. I'll never go anywhere else.", treatment: "Emergency Crown", color: "#F3E5F5" },
+];
+
+function buildTestimonials() {
+  const track = document.getElementById('testiTrack');
+  if (!track) return;
+  // Duplicate for seamless scroll
+  [...testimonials, ...testimonials].forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'testi-card';
+    card.innerHTML = `
+      <div class="testi-stars">${'★'.repeat(t.rating)}</div>
+      <div class="testi-text">"${t.text}"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:${t.color}">${t.avatar}</div>
+        <div class="testi-author-text">
+          <strong>${t.name}</strong>
+          <span>${t.role}</span>
+        </div>
+      </div>
+      <div class="testi-treatment">✦ ${t.treatment}</div>
+    `;
+    track.appendChild(card);
+  });
+}
+buildTestimonials();
+
+// ─── BOOKING HANDLER ───
+function handleBooking() {
+  const btn = document.querySelector('.btn-book');
+  btn.textContent = '✓ Booking Confirmed! We\'ll call within the hour.';
+  btn.style.background = 'linear-gradient(135deg, #2ec98c, #1a9966)';
+}
+
+// ─── COUNTER ANIMATION ───
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseFloat(el.textContent.replace(/[^0-9.]/g, ''));
+    const suffix = el.textContent.replace(/[0-9.]/g, '');
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = (target % 1 === 0 ? Math.floor(current) : current.toFixed(1)) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  });
+}
+const heroSection = document.getElementById('hero');
+new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) animateCounters();
+}, { threshold: 0.5 }).observe(heroSection);
+</script>
+</body>
+</html>
